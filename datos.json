@@ -1,0 +1,32 @@
+[
+    {
+        "nombre": "azucar",
+        "precio": 0.45,
+        "cantidad": 25
+    },
+    {
+        "nombre": "arroz",
+        "precio": "0.65",
+        "cantidad": "15"
+    },
+    {
+        "nombre": "fideos",
+        "precio": "0.56",
+        "cantidad": "100"
+    },
+    {
+        "nombre": "az\u00facar",
+        "precio": "0.45",
+        "cantidad": "25"
+    },
+    {
+        "nombre": "arroz",
+        "precio": "0.70",
+        "cantidad": "10"
+    },
+    {
+        "nombre": "maicena",
+        "precio": "0.70",
+        "cantidad": "23"
+    }
+]

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Resultado de búsqueda</h2>
+
+{% if producto %}
+    <p><strong>ID:</strong> {{ producto['id'] }}</p>
+    <p><strong>Producto:</strong> {{ producto['nombre'] }}</p>
+    <p><strong>Precio:</strong> {{ producto['precio'] }}</p>
+    <p><strong>Cantidad:</strong> {{ producto['cantidad'] }}</p>
+{% else %}
+    <p>No se encontró el producto.</p>
+{% endif %}
+
+<p style="margin-top:20px;">
+    <a href="{{ url_for('productos_mysql') }}">Volver al Inventario</a>
+</p>
+{% endblock %}

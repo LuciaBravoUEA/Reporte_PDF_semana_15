@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Usuarios MySQL</title>
+</head>
+<body>
+
+<h1>Gestión de Usuarios (MySQL)</h1>
+
+<h2>Agregar Usuario</h2>
+<form action="/agregar_usuario_mysql" method="POST">
+    Nombre:<br>
+    <input type="text" name="nombre" required><br><br>
+
+    Email:<br>
+    <input type="email" name="email" required><br><br> 
+
+    Contraseña:<br>
+    <input type="text" name="password" required><br><br>
+
+    <button type="submit">Guardar Usuario</button>
+</form>
+
+<hr>
+
+<h2>Lista de Usuarios</h2>
+<table border="1">
+<tr>
+    <th>ID</th>
+    <th>Nombre</th>
+    <th>Email</th>
+    <th>Password</th>
+    <th>Acción</th>
+</tr>
+
+{% for u in usuarios %}
+<tr>
+    <td>{{ u.id_usuario }}</td>       
+    <td>{{ u.nombre }}</td>
+    <td>{{ u.Email }}</td>   
+    <td>{{ u.password }}</td>
+    <td><a href="/eliminar_usuario_mysql/{{ u.id_usuario }}">Eliminar</a></td>
+</tr>
+{% endfor %}
+</table>
+
+<br>
+<a href="/">Volver al inicio</a>
+
+</body>
+</html>

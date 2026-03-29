@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Viveres TENZIN</title>
+    <!-- Enlace al CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+    <!-- Menú de navegación -->
+    <nav class="navbar-custom">
+        <a href="/">Inicio</a>
+        <a href="/about">Acerca de</a>
+        <a href="/inventario">Inventario</a>
+        <a href="/persistencia">Persistencia</a>
+        <a href="/usuarios_mysql">Usuarios</a>
+        <a href="/productos_mysql">Productos</a>
+    </nav>
+
+    <!-- Título centrado -->
+    <h1 class="titulo-principal">Bienvenidos a Inventario VIVERES TENZIN</h1>
+
+    <!-- Logo centrado -->
+    <div class="logo-container">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo Viveres TENZIN">
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        Proyecto Flask - Inventario Semana 10
+    </footer>
+
+</body>
+</html>

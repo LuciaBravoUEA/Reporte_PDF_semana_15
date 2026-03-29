@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Productos guardados</h2>
+
+{% if datos %}
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Nombre</th>
+        <th>Precio</th>
+        <th>Cantidad</th>
+    </tr>
+    {% for item in datos %}
+    <tr>
+        <td>{{ item.nombre }}</td>
+        <td>{{ item.precio }}</td>
+        <td>{{ item.cantidad }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No hay productos guardados todavía.</p>
+{% endif %}
+
+<p style="margin-top:20px;">
+    <a href="/persistencia">Agregar más productos</a>
+</p>
+{% endblock %}

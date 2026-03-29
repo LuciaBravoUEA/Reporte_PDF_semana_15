@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Productos MySQL</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+<nav class="navbar-custom">
+    <a href="/">Inicio</a>
+    <a href="/about">Acerca de</a>
+    <a href="/inventario">Inventario</a>
+    <a href="/persistencia">Persistencia</a>
+    <a href="/usuarios_mysql">Usuarios</a>
+    <a href="/productos_mysql">Productos</a>
+</nav>
+
+<h1>Productos</h1>
+
+<!-- BOTONES -->
+<a href="{{ url_for('agregar_producto_route') }}" class="btn">Agregar Producto</a>
+<a href="{{ url_for('reporte_productos') }}" target="_blank" class="btn">Ver Reporte PDF</a>
+
+<!-- TABLA -->
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Cantidad</th>
+        <th>Precio</th>
+        <th>Acciones</th>
+    </tr>
+
+    {% for p in productos %}
+    <tr>
+        <td>{{ p.id }}</td>
+        <td>{{ p.nombre }}</td>
+        <td>{{ p.cantidad }}</td>
+        <td>{{ p.precio }}</td>
+        <td>
+            <a href="{{ url_for('editar_producto_route', id=p.id) }}" class="btn btn-editar">Editar</a>
+
+            <form action="{{ url_for('eliminar_producto_route', id=p.id) }}" method="POST" style="display:inline;">
+                <button type="submit" class="btn btn-eliminar">Eliminar</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+</body>
+</html>
